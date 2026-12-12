@@ -1,0 +1,35 @@
+# Manuscript and electronic supplement packages (this repository).
+Journal_paper/
+Retinal_MR_LaTeX/
+Supplementary_material/
+verified_archive/
+Manuscript.md
+Supplementary_methods_and_results.md
+Study_workflow_and_supplements.md
+/outputs/*.md
+
+# Generated tables, figures, typesetting files, and distribution archives.
+*.tsv
+*.csv
+*.tsv.gz
+*.csv.gz
+*.xlsx
+*.pdf
+*.rtf
+*.docx
+*.tex
+*.zip
+*.tar.gz
+*.png
+*.jpg
+*.jpeg
+*.tiff
+*.svg
+*.html
+!work/paper/atlas_template.html
+
+# Navigation icons used by the public README.
+!/assets/readme/fundus-oct.svg
+!/assets/readme/lipid-models.svg
+!/assets/readme/mr-assumptions.svg
+!/assets/readme/disease-outcomes.svg
