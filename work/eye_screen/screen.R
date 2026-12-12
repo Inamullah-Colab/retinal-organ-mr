@@ -61,6 +61,7 @@ ca <- fread("outputs/canadian_separate_mr_results.tsv")[panel=="exposure_specifi
     outcome,k,beta,se,lower,upper,p,Q_p,mean_F)]
 res <- rbind(res,ca,use.names=TRUE)
 stopifnot(nrow(res)==322L*29L,nrow(arm)==78L,!anyDuplicated(res[,.(cohort,trait,outcome)]))
+# Keep the full forward family in the adjustment before the heatmap filters any rows.
 res[,holm_all:=p.adjust(p,method="holm",n=.N)]
 res[,BH_all:=p.adjust(p,method="BH",n=.N)]
 res[,holm_cohort:=p.adjust(p,method="holm",n=.N),by=cohort]

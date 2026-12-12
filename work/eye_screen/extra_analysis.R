@@ -46,6 +46,7 @@ for(i in 1:9) {
  rev[[i]] <- res
 }
 rev <- rbindlist(rev)
+# The reverse screen counts each study-assay combination within its original 243 tests.
 rev[,holm_243:=p.adjust(p,"holm",n=243)]
 fwrite(rev,"outputs/eye_to_molecular_lipid_mr.tsv",sep="\t")
 print(rev[eye_exposure=="CSI" & startsWith(metabolite_outcome,"arachidonate")])

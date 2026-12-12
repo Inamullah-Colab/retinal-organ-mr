@@ -1,3 +1,4 @@
+# The input contains exact cohort pairs that passed the nominal same-direction criterion.
 from pathlib import Path
 import csv
 from reportlab.pdfgen.canvas import Canvas

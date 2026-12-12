@@ -1,3 +1,4 @@
+# Recalculate Finnish SNP-level evidence and sensitivity estimates before checking the broad-screen outputs.
 r <- commandArgs(TRUE)[1]
 .libPaths(c(file.path(r,"tools/R_setup/library"),.libPaths()))
 suppressPackageStartupMessages(library(data.table))

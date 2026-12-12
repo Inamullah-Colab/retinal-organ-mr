@@ -11,6 +11,7 @@ retina <- read(file.path(scratch, "retinal_associations.tsv"))
 ids <- c("C100001869","C100008991","C100004328","C229")
 catalog <- read(file.path(ref, "data/metabolomics/metsim_yin_2022/phenotypes.tsv"))
 
+# Use the metabolite as the exposure here. Keep the retinal effect on that same allele.
 harmonize <- function(id) {
   x <- read(file.path(pilot, "03_clumped", paste0(id, ".independent.tsv")))
   lifted <- read(file.path(pilot, "02_liftover_audit", paste0(id, ".liftover_audit.tsv")))

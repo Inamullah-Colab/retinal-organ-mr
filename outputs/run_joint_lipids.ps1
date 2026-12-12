@@ -1,3 +1,4 @@
+# The reference root contains the study inputs; intermediate lookups are written under the scratch path.
 param([Parameter(Mandatory)][string]$Reference, [string]$Scratch, [switch]$IncludeGeneRisk)
 $ErrorActionPreference = 'Stop'
 $r = Join-Path $Reference 'tools/R_setup/R-4.6.2/bin/Rscript.exe'

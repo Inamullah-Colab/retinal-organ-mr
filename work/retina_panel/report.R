@@ -1,3 +1,4 @@
+# Use the saved joint-model estimates and instrument diagnostics when formatting the analysis report.
 ref <- commandArgs(TRUE)[1]
 .libPaths(c(file.path(ref,"tools/R_setup/library"),.libPaths()))
 suppressPackageStartupMessages(library(data.table))

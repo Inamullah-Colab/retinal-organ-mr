@@ -1,3 +1,4 @@
+// Stream a Canadian summary file and retain the rows needed for target lookups and the background panel.
 using System;
 using System.Collections.Generic;
 using System.Globalization;

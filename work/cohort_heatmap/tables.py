@@ -53,6 +53,8 @@ for f in features:
         assert ls or (eye=="LIFE" and (f=="CSI" or f not in oct_ids))
         cells.append(dict(column=ids[i],eye_cohort=eye,direction=dr,partner=c,endpoint=end,feature_id=f,feature=features[f],tested=len(ls),nominal=nom,holm=corr,missing_reason=reason))
 save(w/"cells.tsv",cells)
+# Pair the same phenotype, assay and MR direction across a change of cohort.
+# Sign agreement and significance in both cohorts are recorded in separate fields.
 def paired(a,b,axis):
     sig=a["beta"]*b["beta"]>0
     return dict(comparison=axis,direction=a["direction"],feature_id=a["feature_id"],feature=a["feature"],measure=a["measure"],partner_A=a["partner_cohort"],eye_A=a["eye_cohort"],k_A=a["k"],beta_A=a["beta"],p_A=a["p"],holm_A=a["holm_p"],partner_B=b["partner_cohort"],eye_B=b["eye_cohort"],k_B=b["k"],beta_B=b["beta"],p_B=b["p"],holm_B=b["holm_p"],same_sign=sig,nominal_both_same_sign=sig and max(a["p"],b["p"])<.05,holm_both_same_sign=sig and max(a["holm_p"],b["holm_p"])<.05,conjunction_p=max(a["p"],b["p"]) if sig else 1.0)

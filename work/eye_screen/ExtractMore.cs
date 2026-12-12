@@ -1,3 +1,4 @@
+// Each manifest entry supplies the assay-specific point targets and intervals for one GWAS scan.
 using System;
 using System.IO;
 using System.IO.Compression;

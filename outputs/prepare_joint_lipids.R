@@ -11,6 +11,8 @@ source(file.path(out, "read_effect_dosages.R"))
 pilot <- file.path(ref, "research/mendelian_randomization/metsim_pilot_v1/outputs")
 panel_dir <- file.path(ref, "tools/setup_instruments/reference_EUR")
 bfile <- file.path(panel_dir, "EUR")
+# The union is exposure-selected. Keep each metabolite identifier so the joint
+# instrument panel can be traced to its discovery assay.
 ids <- c("C229", "C100001869")
 leads <- rbindlist(lapply(ids, function(id) {
   x <- fread(file.path(pilot, "02_reference_matching", paste0(id, ".matched.tsv")))

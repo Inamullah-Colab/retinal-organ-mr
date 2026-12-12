@@ -1,3 +1,4 @@
+# The figure reads the independent GCL and dry-AMD estimates from the companion study tables.
 import csv,math
 from pathlib import Path
 from reportlab.pdfgen.canvas import Canvas

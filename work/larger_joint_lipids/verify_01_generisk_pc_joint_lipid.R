@@ -1,3 +1,4 @@
+# Check the GeneRISK panel using its own assay coefficients and the recorded covariance scenario.
 ref <- commandArgs(TRUE)[1]
 .libPaths(c(file.path(ref,"tools/R_setup/library"),.libPaths()))
 suppressPackageStartupMessages(library(MendelianRandomization))

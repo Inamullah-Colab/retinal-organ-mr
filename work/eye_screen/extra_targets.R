@@ -1,3 +1,4 @@
+# Assemble additional point and interval lookups by source study for the follow-up analyses.
 r <- commandArgs(TRUE)[1]
 .libPaths(c(file.path(r,"tools/R_setup/library"),.libPaths()))
 library(data.table)

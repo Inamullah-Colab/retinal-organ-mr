@@ -11,6 +11,7 @@ retina <- read(file.path(out, "01_instrument_audit.tsv"))
 positions <- read(file.path(scratch, "targets.tsv"))
 stopifnot(!anyDuplicated(positions$snp), setequal(positions$snp, retina$snp))
 retina$pos38 <- positions$start38[match(retina$snp, positions$snp)]
+# METSIM reports minor-allele frequency. Effect orientation still comes from the alleles.
 align <- function(id) {
   y <- read(file.path(scratch, paste0(id, ".tsv")))
   result <- lapply(seq_len(nrow(retina)), function(i) {

@@ -1,3 +1,4 @@
+# Construct the interactive display from saved study outputs so each figure can be traced to its input table.
 import base64
 import csv
 import html

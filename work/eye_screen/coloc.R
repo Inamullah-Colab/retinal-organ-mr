@@ -51,6 +51,8 @@ bim <- fread(paste0(panel,".bim"),header=FALSE);bim[,bed_row:=.I]
 bim <- bim[V1==11 & abs(V4-61557803)<300000,.(key=paste(V4,pair(V5,V6)),a1=V5,a2=V6,bed_row,rid=V2)]
 d <- merge(z[abs(pos38-61790331)<=250000],unique_key(bim),by="key")
 g <- read_effect_dosages(d,panel,503L)
+# The signed LD and summary effects must agree on variant order and effect allele.
+# The frequency and missingness filters below restrict the external reference panel.
 af <- colMeans(g,na.rm=TRUE)/2; keep <- which(is.finite(af) & pmin(af,1-af)>=.02 & abs(af-d$fx)<=.10 & abs(af-d$fy)<=.10 & colMeans(is.na(g))<=.05)
 d <- d[keep]; g <- g[,keep,drop=FALSE]
 for(j in seq_len(ncol(g))) g[is.na(g[,j]),j] <- mean(g[,j],na.rm=TRUE)

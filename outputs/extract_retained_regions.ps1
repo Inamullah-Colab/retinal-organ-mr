@@ -1,3 +1,4 @@
+# Build regional lookup windows from the SNPs retained by the coronary MR audit.
 param(
     [Parameter(Mandatory)][string]$Reference,
     [string]$Audit = 'outputs/01_instrument_audit.tsv',

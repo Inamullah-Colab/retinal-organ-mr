@@ -45,6 +45,8 @@ fit <- function(data) {
   Q <- sum(w*(d$by-b*d$bx)^2)
   s <- sqrt(if(n>1L) max(1,Q/(n-1L))/denom else 1/denom)
   pval <- 2*pnorm(-abs(b/s))
+  # With first-order weights and one instrument, the Wald test reduces to the SNP-outcome
+  # z test. The independent implementation below checks the multi-instrument fit.
   if(n==1L) {
     stopifnot(abs(b-d$by/d$bx)<1e-10,abs(pval-2*pnorm(-abs(d$by/d$sy)))<1e-10)
   } else {

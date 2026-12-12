@@ -36,6 +36,7 @@ single <- which(lengths(x37)==1L)
 forward <- unlist(x37[single])
 back <- liftOver(forward,chain("GRCh37_to_GRCh38"))
 good <- which(lengths(back)==1L)
+# The return lift to the original build checks that each retained position maps back uniquely.
 origin <- unlist(back[good])
 ok <- as.character(seqnames(forward[good]))==as.character(seqnames(x38[single[good]])) &
       as.character(strand(forward[good]))=="+" &

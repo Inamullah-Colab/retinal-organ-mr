@@ -1,3 +1,4 @@
+# Compare the two arachidonate SNP ratios with their pooled effect and heterogeneity.
 source("outputs/fit_univariable_mr.R")
 d <- subset(read.delim("outputs/01_metsim_reverse_instruments.tsv"), id=="C229" & status=="retained")
 stopifnot(nrow(d)==2L)

@@ -1,3 +1,4 @@
+# Choose the GWAS reader from the outcome group so coordinates are interpreted in the intended source build.
 param([Parameter(Mandatory)][string]$Reference,[Parameter(Mandatory)][ValidateSet('fundus','layers','amd')][string]$Group,
       [string]$TargetFile='work/larger_joint_lipids/targets.tsv',[string]$Rows='rows')
 $ErrorActionPreference = 'Stop'

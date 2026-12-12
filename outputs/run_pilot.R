@@ -19,6 +19,8 @@ orientation <- function(ea, oa, other_ea, other_oa) {
 palindromic <- function(ea, oa) paste0(ea, oa) %in% c("AT", "TA", "CG", "GC")
 
 if (track == "mr") {
+  # Use the original exposure GWAS for significance and allele coding. The clump file
+  # supplies the retained SNP identifiers; its rank-based p-values are not discovery p-values.
   trait <- "medianDiameter_artery"
   x <- read(file.path(audit, "fundus_reference", paste0(trait, ".matched.tsv")))
   clump <- read.table(file.path(audit, "fundus_clumped", paste0(trait, ".clumped")), header = TRUE)
@@ -152,6 +154,7 @@ if (track %in% c("coloc", "retained_coloc")) {
     sd_y <- coloc:::sdY.est(x$se^2, pmin(x$af, 1 - x$af), median(x$n))
     d1 <- list(beta = a$b, varbeta = a$se^2, snp = a$key, type = "quant", sdY = sd_y)
     d2 <- list(beta = s[keep] * b$b, varbeta = b$se^2, snp = b$key, type = "cc", s = 90714/500186)
+    # Vary only the shared-signal prior here so the posterior rows are directly comparable.
     posterior <- lapply(c(1e-6, 1e-5, 5e-5), function(prior) {
       capture.output(fit <- coloc::coloc.abf(d1, d2, p1 = 1e-4, p2 = 1e-4, p12 = prior))
       pp <- setNames(as.list(unname(fit$summary[-1])), paste0("H", 0:4))
@@ -188,6 +191,7 @@ if (track == "linked") {
                 !anyDuplicated(x$participant_id), all(trimws(x$participant_id) == x$participant_id))
       x$participant_id
     })
+    # Count overlap only after checking the common cohort, ID provenance and authorization.
     common <- Reduce(intersect, ids)
     save(data.frame(status = if (length(common)) "ids_pass_model_review_pending" else "no_common_ids",
                     block = manifest$block, rows = lengths(ids), common = length(common),
@@ -208,6 +212,8 @@ if (track == "summary") {
   qc <- data.frame(k = nrow(z), apoB_anchors = nrow(anchors), retina_leads = sum(z$retina_lead),
                    rank = qr(x)$rank, condition_number = if (nrow(z)) kappa(scale(x, center = FALSE), exact = TRUE) else NA)
   save(qc, "04_summary_qc.tsv")
+  # A full-rank design can still depend on a single retinal lead. Both anchor counts
+  # are part of the preflight before the summary pathway can be estimated.
   if (nrow(z) < 5 || qc$rank < 2 || qc$apoB_anchors < 2 || qc$retina_leads < 2) {
     save(data.frame(status = "insufficient_instruments_or_rank"), "04_summary.tsv")
   } else {

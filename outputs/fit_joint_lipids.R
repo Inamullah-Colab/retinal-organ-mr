@@ -106,6 +106,8 @@ if (larger && !mixed) {
        "01_joint_lipid_proportionality.tsv")
 }
 
+# For each lipid, quantify the instrument information remaining after accounting for
+# the other lipid. The covariance term reflects uncertainty in both SNP effects.
 conditional_F <- function(x, other, sx, so, rho) {
   delta <- sum(x*other)/sum(other^2)
   sum((x-delta*other)^2/(sx^2+delta^2*so^2-2*delta*rho*sx*so))/(length(x)-1)

@@ -1,6 +1,8 @@
 fit <- function(z) {
   k <- nrow(z)
   b <- se <- q <- qp <- NA_real_
+  # The single-SNP delta-method SE includes uncertainty in both SNP coefficients.
+  # The multi-SNP model scales its variance up only when the SNP estimates overdisperse.
   if (k == 1L) {
     b <- z$by / z$bx
     se <- sqrt(z$sy^2 + b^2 * z$sx^2) / abs(z$bx)

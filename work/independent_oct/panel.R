@@ -1,3 +1,4 @@
+# Identify published LIFE leads and preserve membership of the original GCL instrument panel for matching.
 r <- commandArgs(TRUE)[1]
 .libPaths(c(file.path(r,"tools/R_setup/library"),.libPaths()))
 suppressPackageStartupMessages({library(data.table);library(rtracklayer);library(GenomicRanges)})

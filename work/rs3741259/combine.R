@@ -1,3 +1,4 @@
+# Express this cross-assay lookup on allele T so the sign is comparable across source files.
 args <- commandArgs(TRUE)
 ref <- args[1]
 s <- "rs3741259"

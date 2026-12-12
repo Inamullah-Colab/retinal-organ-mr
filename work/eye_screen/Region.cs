@@ -1,3 +1,4 @@
+// Read the requested genomic window from the source file for dense regional analyses.
 using System;
 using System.IO;
 using System.IO.Compression;

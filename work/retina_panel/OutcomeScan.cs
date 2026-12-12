@@ -1,3 +1,4 @@
+// Extract candidate positions from the imaging and disease releases; downstream code checks allele identity.
 using System;
 using System.Collections.Generic;
 using System.Formats.Tar;

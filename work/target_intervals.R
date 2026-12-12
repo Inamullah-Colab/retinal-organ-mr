@@ -1,3 +1,4 @@
+# Report all lifted segments for each retained window so splits between genome builds can be inspected.
 args <- commandArgs(TRUE)
 .libPaths(c(file.path(args[1], "tools/R_setup/library"), .libPaths()))
 suppressPackageStartupMessages(library(rtracklayer))

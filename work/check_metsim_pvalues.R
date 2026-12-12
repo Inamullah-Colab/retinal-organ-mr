@@ -1,3 +1,4 @@
+# Recompute the four nominal p-values and their family-wise Holm adjustment from the saved estimates.
 x <- read.delim("outputs/01_metsim_mr.tsv")
 x <- subset(x, analysis == "same_CHD_pilot_instruments")
 stopifnot(nrow(x)==4, !anyDuplicated(x$id))

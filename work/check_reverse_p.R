@@ -1,3 +1,4 @@
+# Refit the reverse-direction model on retained SNPs to verify the reported primary p-values.
 a <- read.delim("outputs/01_metsim_reverse_instruments.tsv")
 r <- subset(read.delim("outputs/01_metsim_reverse_mr.tsv"), threshold=="5e-8_primary")
 for(i in seq_len(nrow(r))) {

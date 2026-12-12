@@ -1,3 +1,4 @@
+// Retain exposure targets and background markers so the model can estimate cross-lipid covariance.
 using System;
 using System.Collections.Generic;
 using System.Globalization;

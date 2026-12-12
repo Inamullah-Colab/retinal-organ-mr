@@ -1,3 +1,4 @@
+# Keep both cohort identifiers in the drill-down records so a matching assay can be traced to its GWAS.
 import json
 from tables import out, features, cols, recs, comparisons, groups, cells, forward, reverse, amd, oct_ids
 

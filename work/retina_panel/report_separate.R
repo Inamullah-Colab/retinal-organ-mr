@@ -1,3 +1,4 @@
+# Keep the separate and joint estimates aligned by exposure and endpoint when formatting their comparison.
 ref <- commandArgs(TRUE)[1]
 .libPaths(c(file.path(ref,"tools/R_setup/library"),.libPaths()))
 suppressPackageStartupMessages(library(data.table))

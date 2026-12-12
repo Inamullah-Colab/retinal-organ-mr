@@ -1,3 +1,4 @@
+# Use the archived cohort-specific estimates and sensitivity results as the inputs to these figures.
 r <- commandArgs(TRUE)[1];.libPaths(c(file.path(r,"tools/R_setup/library"),.libPaths()))
 suppressPackageStartupMessages({library(data.table);library(grid)})
 source("outputs/read_effect_dosages.R")

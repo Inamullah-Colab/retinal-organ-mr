@@ -1,3 +1,4 @@
+# The extraction steps depend on the prepared exposure targets and the source-specific GWAS manifests.
 param([Parameter(Mandatory)][string]$Reference)
 $ErrorActionPreference = 'Stop'
 $Reference = (Resolve-Path $Reference).Path

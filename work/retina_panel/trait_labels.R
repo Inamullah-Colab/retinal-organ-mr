@@ -1,3 +1,4 @@
+# Map release-specific endpoint codes to display names while retaining distinct imaging layers.
 label <- c(medianDiameter_artery="Median arterial diameter",medianDiameter_vein="Median venous diameter",
  ratio_AV_medianDiameter="Artery-to-vein median diameter ratio",D_A_std="Arterial diameter variability",
  D_V_std="Venous diameter variability",eq_CRAE="Central retinal arteriolar equivalent",

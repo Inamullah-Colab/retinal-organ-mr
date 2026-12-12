@@ -12,6 +12,8 @@ read_effect_dosages <- function(z, bfile, n) {
     codes <- bitwAnd(bitwShiftR(bytes[sample_index %/% 4L + 1L], 2L * (sample_index %% 4L)), 3L)
     c(2, NA_real_, 1, 0)[codes + 1L]
   }, numeric(n))
+  # BED codes above count BIM allele A1. Complement its dosage when the GWAS effect
+  # allele is A2 so signed correlations and effect estimates use the same orientation.
   reversed <- z$ea != z$a1
   g[, reversed] <- 2 - g[, reversed, drop = FALSE]
   colnames(g) <- z$key

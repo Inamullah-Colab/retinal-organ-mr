@@ -1,3 +1,4 @@
+# Keep cohort, trait and allele-frequency convention with each instrument before outcome lookup.
 r <- commandArgs(TRUE)[1]
 .libPaths(c(file.path(r,"tools/R_setup/library"),.libPaths()))
 suppressPackageStartupMessages({library(data.table);library(rtracklayer);library(GenomicRanges)})

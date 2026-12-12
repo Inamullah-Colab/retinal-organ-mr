@@ -1,3 +1,4 @@
+// FinnGen and METSIM have distinct column layouts. Select the window coordinates for each source.
 using System;
 using System.Diagnostics;
 using System.IO;

@@ -1,3 +1,4 @@
+# Use the pilot instrument audit to request the corresponding Finnish metabolite rows.
 param([Parameter(Mandatory)][string]$Reference, [string]$Scratch = 'work/metsim')
 $ErrorActionPreference = 'Stop'
 $data = Join-Path $Reference 'data/metabolomics/metsim_yin_2022'

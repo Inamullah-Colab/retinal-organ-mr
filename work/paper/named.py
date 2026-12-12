@@ -66,6 +66,8 @@ exp={r['snp']:r for r in panel}
 snps=['rs495828','rs1231281']
 fstats={s:(float(exp[s]['bx'])/float(exp[s]['sx']))**2 for s in snps}
 hits=[]; audit=[]
+# Rebuild each two-SNP estimate from aligned effects. The assertions below compare
+# both its coefficient and its nominal p-value with the archived screen.
 for r in focus:
     m=r['measure']; effects=[];weights=[]
     target={a['snp']:a for a in targets if a['trait']==m}

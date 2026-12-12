@@ -1,3 +1,4 @@
+# Verify joint-effect and conditional-strength calculations separately for each retained LD panel.
 ref <- commandArgs(TRUE)[1]
 .libPaths(c(file.path(ref,"tools/R_setup/library"),.libPaths()))
 suppressPackageStartupMessages(library(MendelianRandomization))

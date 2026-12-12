@@ -13,6 +13,8 @@ bgx <- lapply(raw,function(x) aligned(bg,x))
 bgdat <- data.table(z1=bgx[[1]]$b/bgx[[1]]$se,z2=bgx[[2]]$b/bgx[[2]]$se,
                     f1=bgx[[1]]$f,f2=bgx[[2]]$f)
 bgdat <- bgdat[is.finite(z1) & is.finite(z2) & pmin(f1,1-f1,f2,1-f2)>=.05 & abs(f1-f2)<=.10]
+# Use common background-marker z scores to approximate cross-exposure error correlation.
+# This is a proxy for sampling covariance when both lipids were measured in the same cohort.
 rho <- 2*sin(pi*with(bgdat,cor(z1,z2,method="spearman"))/6)
 stopifnot(nrow(bgdat)>1000,abs(rho)<1)
 bx <- lapply(raw,function(x) aligned(targets,x))
@@ -66,6 +68,8 @@ fit <- function(all,r) {
   b <- unname(coef(m))
   s <- unname(sqrt(diag(summary(m)$cov.unscaled)*max(1,Q/(nn-2))))
   pval <- 2*pnorm(-abs(b/s))
+  # Report conditional strength for each lipid at the selected correlation and at zero
+  # correlation so reviewers can see how much the covariance assumption matters.
   f_at <- function(r) with(d,c(condF(a,g,sa,sg,r),condF(g,a,sg,sa,r)))
   check <- mr_mvivw(mr_mvinput(bx=X,bxse=as.matrix(d[,.(sa,sg)]),by=d$by,byse=d$sy),
                     model="random",distribution="normal")

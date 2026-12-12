@@ -1,3 +1,4 @@
+# Prepare the reverse direction using the metabolite-selected instruments and retinal lookups.
 param([Parameter(Mandatory)][string]$Reference, [string]$Scratch = 'work/metsim_reverse')
 $ErrorActionPreference = 'Stop'
 $inputs = Join-Path $Reference 'research/mendelian_randomization/metsim_pilot_v1/outputs'

@@ -45,6 +45,8 @@ assess <- function(lead) {
   print(qc)
   stopifnot(length(keep) >= 100L, qc$lead_present)
   z <- z[keep]
+  # Apply the same retained variant order to both genotype matrices. The retinal and
+  # coronary GWAS use different population subsets of the external reference panel.
   make_ld <- function(g) {
     g <- g[, keep, drop = FALSE]
     absent <- which(is.na(g), arr.ind = TRUE)

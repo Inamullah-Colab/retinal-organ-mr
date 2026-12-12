@@ -1,3 +1,4 @@
+# Recalculate conditional strength from the SNP-effect covariance assumptions and compare with the saved fit.
 ref <- commandArgs(TRUE)[1]
 .libPaths(c(file.path(ref,"tools/R_setup/library"),.libPaths()))
 suppressPackageStartupMessages(library(MendelianRandomization))

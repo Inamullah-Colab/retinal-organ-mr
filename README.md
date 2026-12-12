@@ -1,5 +1,7 @@
 # Retinal imaging, circulating lipids and macular disease
 
+**For peer reviewers:** The [reviewer guide](REVIEWERS.md) explains how to reproduce the two-SNP lipid analysis, inspect the joint models and compare the annotated code's outputs with the archived results.
+
 [![Anatomical overview of the retinal, circulating lipid and heart analyses, with cohort comparisons and the exploratory coronary result.](assets/readme/retinal-mr-overview.webp)](assets/readme/retinal-mr-overview.webp)
 
 <p>

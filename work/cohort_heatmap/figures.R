@@ -1,3 +1,4 @@
+# Figures are drawn from the assembled comparison cells so missing cohort coverage remains visible.
 library(grid)
 w <- "work/cohort_heatmap"
 out <- "outputs"

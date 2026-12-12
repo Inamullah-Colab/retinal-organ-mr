@@ -23,6 +23,7 @@ fit <- function(d,group){
             p=2*pnorm(-abs(b/s)),Q_p=pchisq(q,k-1,lower.tail=FALSE),mean_F=mean(f),median_F=median(f),min_F=min(f),max_F=max(f),n_F_below_10=sum(f<10))
 }
 p <- d[original_panel & use];s <- d[published_panel & use]
+# Hold the selected SNPs and FinnGen outcome fixed while exchanging UK and LIFE exposure effects.
 uk <- copy(p);uk[, `:=`(bx=uk_portal_eq,sx=uk_portal_se)]
 t <- rbind(fit(previous,"Original UKB OCT"),fit(uk,"UKB OCT on LIFE-matched SNPs"),fit(p,"LIFE-Adult on original-matched SNPs"),
  fit(s,"LIFE-Adult on LD-pruned published leads"))

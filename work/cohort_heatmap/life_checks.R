@@ -1,3 +1,4 @@
+# Read the LIFE and UK coefficients separately so the imaging source can change while the partner GWAS stays fixed.
 r <- commandArgs(TRUE)[1]
 .libPaths(c(file.path(r,"tools/R_setup/library"),.libPaths()))
 suppressPackageStartupMessages(library(data.table)); setDTthreads(2)
