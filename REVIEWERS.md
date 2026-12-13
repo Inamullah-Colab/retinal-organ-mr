@@ -2,6 +2,10 @@
 
 This repository accompanies the cross-cohort Mendelian randomization (MR) study of retinal imaging, circulating lipids and disease. The [study workflow](WORKFLOW.md) identifies each GWAS release, its effect-allele convention and the inputs required for an upstream analysis. The [anatomical overview](assets/readme/retinal-mr-overview.webp) shows which part of each comparison changes across cohorts.
 
+## Verification tools
+
+The [verification guide](verification/README.md) covers testing families, the two FADS extraction windows and the guarded launcher for any future linkage review. Each check runs locally. Use the guarded launcher for participant manifests because the historical text check can accept missing metadata. The archived summary analysis is unchanged.
+
 ## Start with the two-SNP replay
 
 This is the smallest check that reconstructs a reported result from SNP-level inputs. Obtain the five aggregate input tables from the manuscript's separately supplied electronic supplement, under `Supplementary_material/S7/replay/`. Copy them into a working copy of this repository using the relative paths in the [replay instructions](WORKFLOW.md#replay-the-named-lipid-analysis). The code repository contains the analysis scripts and figure template. The five input tables are supplied with the review materials.
